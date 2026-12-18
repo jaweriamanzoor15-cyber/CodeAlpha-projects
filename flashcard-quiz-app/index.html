@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashSpark — Interactive Flashcard Study App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Website-Style Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Overview">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="14" height="16" rx="3"></rect>
+            <path d="M7 3h11a3 3 0 0 1 3 3v11"></path>
+            <path d="M8 11h4M8 15h3"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">FlashSpark</span>
+          <span class="brand-tag">Study Studio</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="App features">
+        <button class="nav-tab is-active" type="button" data-nav="home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 10h8M8 14h5"></path></svg>
+          <span>Study Cards</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="quiz">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+          <span>Quiz Mode</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="create">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>
+          <span>Add Card</span>
+        </button>
+        <button class="nav-tab" type="button" data-nav="manage">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"></rect><rect x="14" y="4" width="7" height="7" rx="1.5"></rect><rect x="3" y="13" width="7" height="7" rx="1.5"></rect><rect x="14" y="13" width="7" height="7" rx="1.5"></rect></svg>
+          <span>Manage</span>
+          <span class="nav-count" id="navTotalCount">0</span>
+        </button>
+      </nav>
+
+      <div class="theme-picker" role="group" aria-label="App color theme">
+        <span class="theme-label">Theme</span>
+        <button type="button" class="theme-dot is-selected" data-theme-choice="indigo" title="Ocean Indigo" aria-label="Ocean Indigo theme"></button>
+        <button type="button" class="theme-dot" data-theme-choice="sunset" title="Sunset Coral" aria-label="Sunset Coral theme"></button>
+        <button type="button" class="theme-dot" data-theme-choice="emerald" title="Emerald Mint" aria-label="Emerald Mint theme"></button>
+        <button type="button" class="theme-dot" data-theme-choice="violet" title="Royal Violet" aria-label="Royal Violet theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- ==================== 1. OVERVIEW / HOME VIEW ==================== -->
+    <section id="view-home" class="view-section" aria-label="Overview">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-pill">Interactive Study Workspace</span>
+          <h1>Master anything faster with colorful flashcards.</h1>
+          <p>
+            Flip cards with active recall, test yourself in Quiz Mode, organize topics by color,
+            and customize your deck anytime — all in one clean web app.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-hero-primary" id="heroStudyBtn">
+              Start Studying &rarr;
+            </button>
+            <button type="button" class="btn btn-hero-secondary" id="heroQuizBtn">
+              Take Quick Quiz
+            </button>
+            <button type="button" class="btn btn-hero-ghost" id="heroCreateBtn">
+              + Create Card
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="preview-stack">
+            <div class="mini-card mini-card-back">Answer Revealed!</div>
+            <div class="mini-card mini-card-front">
+              <span class="mini-badge">Active Recall</span>
+              <strong>What is Spaced Repetition?</strong>
+              <span class="mini-btn">Show Answer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats Grid -->
+      <div class="stats-grid">
+        <article class="stat-card stat-indigo">
+          <div class="stat-icon">Cards</div>
+          <div class="stat-value" id="statTotalCards">0</div>
+          <div class="stat-caption">Total Flashcards</div>
+        </article>
+        <article class="stat-card stat-emerald">
+          <div class="stat-icon">Mastered</div>
+          <div class="stat-value" id="statMasteredCards">0</div>
+          <div class="stat-caption">Marked as Got It</div>
+        </article>
+        <article class="stat-card stat-amber">
+          <div class="stat-icon">Topics</div>
+          <div class="stat-value" id="statTopicsCount">0</div>
+          <div class="stat-caption">Active Categories</div>
+        </article>
+        <article class="stat-card stat-rose">
+          <div class="stat-icon">Quiz</div>
+          <div class="stat-value" id="statLastQuiz">--</div>
+          <div class="stat-caption">Last Quiz Score</div>
+        </article>
+      </div>
+
+      <!-- Separated Feature Launchpad -->
+      <div class="section-heading">
+        <div>
+          <h2>Explore App Features</h2>
+          <p>Every tool has its own dedicated workspace for distraction-free focus.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <button type="button" class="feature-tile tile-blue" data-go="study">
+          <span class="tile-badge">Feature 01</span>
+          <h3>Study Cards</h3>
+          <p>Flip front-and-back flashcards, reveal answers, and browse with Next &amp; Previous.</p>
+          <span class="tile-cta">Open Study Mode &rarr;</span>
+        </button>
+
+        <button type="button" class="feature-tile tile-teal" data-go="quiz">
+          <span class="tile-badge">Feature 02</span>
+          <h3>Quiz Mode</h3>
+          <p>Test your knowledge card-by-card and get an instant accuracy score summary.</p>
+          <span class="tile-cta">Start a Quiz &rarr;</span>
+        </button>
+
+        <button type="button" class="feature-tile tile-purple" data-go="create">
+          <span class="tile-badge">Feature 03</span>
+          <h3>Add Card Studio</h3>
+          <p>Create custom questions and answers with subject tags and live card colors.</p>
+          <span class="tile-cta">Create Flashcard &rarr;</span>
+        </button>
+
+        <button type="button" class="feature-tile tile-amber" data-go="manage">
+          <span class="tile-badge">Feature 04</span>
+          <h3>Deck Manager</h3>
+          <p>Search, filter, edit, or delete any card in your personal flashcard library.</p>
+          <span class="tile-cta">Manage Library &rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STUDY MODE VIEW ==================== -->
+    <section id="view-study" class="view-section hidden" aria-label="Study Cards">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">Active Recall</span>
+          <h2>Study Flashcards</h2>
+        </div>
+        <div class="view-header-actions">
+          <select id="studyCategoryFilter" class="select-pill" aria-label="Filter study deck by category">
+            <option value="all">All Categories</option>
+          </select>
+          <button id="shuffleBtn" class="btn btn-soft" type="button">Shuffle Deck</button>
+          <button id="studyQuickAddBtn" class="btn btn-primary" type="button">+ Add Card</button>
+        </div>
+      </div>
+
+      <div id="studyProgressWrap" class="study-progress-card">
+        <div class="progress-meta">
+          <span id="cardCounter" class="card-counter">Card 0 of 0</span>
+          <div class="meta-pills">
+            <span id="studyCardCategory" class="category-chip">General</span>
+            <span id="cardSideBadge" class="side-badge">Question</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Flashcard Viewport -->
+      <div id="cardViewport" class="card-viewport" aria-live="polite">
+        <div id="flashcard" class="flashcard accent-indigo" tabindex="0" role="button" aria-label="Flashcard. Press Show Answer or Space to flip.">
+          <div class="card-face card-front">
+            <div class="card-face-header">
+              <span class="face-label">Question &middot; Front</span>
+              <div class="card-inline-actions">
+                <button id="editCurrentFrontBtn" class="icon-btn" type="button">Edit</button>
+                <button id="deleteCurrentFrontBtn" class="icon-btn icon-btn-danger" type="button">Delete</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <p id="questionText" class="card-text"></p>
+            </div>
+            <div class="card-face-footer">
+              <span class="hint-text">Click the card or press <strong>Show Answer</strong></span>
+            </div>
+          </div>
+
+          <div class="card-face card-back">
+            <div class="card-face-header">
+              <span class="face-label face-label-answer">Answer &middot; Back</span>
+              <div class="card-inline-actions">
+                <button id="editCurrentBackBtn" class="icon-btn" type="button">Edit</button>
+                <button id="deleteCurrentBackBtn" class="icon-btn icon-btn-danger" type="button">Delete</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <p id="answerText" class="card-text"></p>
+            </div>
+            <div class="card-face-footer">
+              <span class="hint-text">Mark your confidence or move to Next</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State for Study -->
+      <div id="studyEmptyState" class="empty-state hidden">
+        <div class="empty-badge">Empty Deck</div>
+        <h3>No flashcards match this view</h3>
+        <p>Add a new flashcard or load the colorful sample deck to start studying right away.</p>
+        <div class="empty-actions">
+          <button id="emptyAddBtn" class="btn btn-primary" type="button">+ Create Flashcard</button>
+          <button id="loadSamplesBtn" class="btn btn-secondary" type="button">Load Sample Deck</button>
+        </div>
+      </div>
+
+      <!-- Primary Study Navigation & Reveal Controls -->
+      <div id="controlsBar" class="controls-bar">
+        <button id="prevBtn" class="btn btn-secondary nav-btn" type="button">
+          &larr; Previous
+        </button>
+
+        <button id="showAnswerBtn" class="btn btn-primary flip-btn" type="button">
+          Show Answer
+        </button>
+
+        <button id="nextBtn" class="btn btn-secondary nav-btn" type="button">
+          Next &rarr;
+        </button>
+      </div>
+
+      <!-- Optional Confidence Rating -->
+      <div id="confidenceBar" class="confidence-bar">
+        <span class="confidence-label">How well did you know this?</span>
+        <div class="confidence-buttons">
+          <button id="markLearningBtn" type="button" class="btn btn-chip-amber">Still Learning</button>
+          <button id="markMasteredBtn" type="button" class="btn btn-chip-emerald">Got It!</button>
+        </div>
+      </div>
+
+      <p id="keyboardHint" class="keyboard-hint">
+        Shortcuts: <kbd>Space</kbd> Show/Hide Answer &middot; <kbd>&larr;</kbd> Previous &middot; <kbd>&rarr;</kbd> Next
+      </p>
+    </section>
+
+    <!-- ==================== 3. QUIZ MODE VIEW ==================== -->
+    <section id="view-quiz" class="view-section hidden" aria-label="Quiz Mode">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">Self-Test</span>
+          <h2>Quiz Mode</h2>
+        </div>
+        <div class="view-header-actions">
+          <div class="quiz-mode-switch" role="group" aria-label="Quiz format">
+            <button id="quizModeMcqBtn" class="mode-switch-btn is-active" type="button">MCQs</button>
+            <button id="quizModeTypedBtn" class="mode-switch-btn" type="button">Type Answer</button>
+          </div>
+          <button id="restartQuizBtn" class="btn btn-soft" type="button">Restart Quiz</button>
+        </div>
+      </div>
+
+      <div id="quizActiveWrap" class="quiz-stage">
+        <div class="quiz-topbar">
+          <span id="quizCounter" class="card-counter">Question 1 of 5</span>
+          <div class="quiz-score-pills">
+            <span class="score-pill score-correct">Correct: <strong id="quizCorrectCount">0</strong></span>
+            <span class="score-pill score-missed">Practice: <strong id="quizMissedCount">0</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-track quiz-track">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="quizCard" class="quiz-card accent-indigo">
+          <div class="quiz-card-top">
+            <span id="quizCardCategory" class="category-chip">General</span>
+            <span id="quizCardStatus" class="side-badge">Multiple Choice</span>
+          </div>
+          <div class="quiz-question-box">
+            <p id="quizQuestionText" class="quiz-question-text"></p>
+          </div>
+
+          <!-- MCQ Answer Area -->
+          <div id="quizMcqArea" class="quiz-mcq-area">
+            <p class="quiz-prompt-label">Choose the correct answer:</p>
+            <div id="quizOptionsList" class="mcq-options"></div>
+          </div>
+
+          <!-- Typed Answer Area -->
+          <form id="quizTypedArea" class="quiz-typed-area hidden" novalidate>
+            <label for="quizAnswerInput" class="quiz-prompt-label">Type your answer:</label>
+            <textarea id="quizAnswerInput" class="quiz-answer-input" rows="2" placeholder="Write your answer here..."></textarea>
+            <div class="quiz-typed-buttons">
+              <button id="quizSubmitTypedBtn" class="btn btn-primary" type="submit">Submit Answer</button>
+              <button id="quizSkipTypedBtn" class="btn btn-secondary" type="button">Show Answer</button>
+            </div>
+          </form>
+
+          <!-- Feedback & Correct Answer Reveal -->
+          <div id="quizFeedbackBanner" class="quiz-feedback hidden" role="status"></div>
+
+          <div id="quizAnswerReveal" class="quiz-answer-box hidden">
+            <div id="quizUserSubmittedWrap" class="quiz-user-answer hidden">
+              <span class="quiz-user-label">Your Answer</span>
+              <p id="quizUserAnswerText" class="quiz-user-text"></p>
+            </div>
+            <span class="quiz-answer-label">Correct Answer</span>
+            <p id="quizAnswerText" class="quiz-answer-text"></p>
+          </div>
+
+          <div id="quizNextRow" class="quiz-next-row hidden">
+            <button id="quizOverrideCorrectBtn" class="btn btn-chip-emerald hidden" type="button">Count My Answer as Correct</button>
+            <button id="quizNextBtn" class="btn btn-primary flip-btn" type="button">Next Question &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizSummaryWrap" class="quiz-summary hidden">
+        <div class="summary-ring">
+          <span id="quizFinalPct">100%</span>
+        </div>
+        <h3>Quiz Complete!</h3>
+        <p id="quizSummaryText">You answered 5 out of 5 cards correctly.</p>
+        <div class="summary-actions">
+          <button id="quizRetakeBtn" class="btn btn-primary" type="button">Retake Quiz</button>
+          <button id="quizBackStudyBtn" class="btn btn-secondary" type="button">Back to Study Cards</button>
+        </div>
+      </div>
+
+      <div id="quizEmptyState" class="empty-state hidden">
+        <h3>No cards available for quiz</h3>
+        <p>Create some flashcards first so you can test yourself in Quiz Mode.</p>
+        <button id="quizGoCreateBtn" class="btn btn-primary" type="button">+ Create Flashcard</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CREATE CARD VIEW ==================== -->
+    <section id="view-create" class="view-section hidden" aria-label="Add Card Studio">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">Customize Deck</span>
+          <h2>Add New Flashcard</h2>
+        </div>
+      </div>
+
+      <div class="studio-layout">
+        <form id="createCardForm" class="studio-form-card" novalidate>
+          <div class="form-group">
+            <label for="createQuestionInput">Question (Front of Card)</label>
+            <textarea id="createQuestionInput" rows="3" placeholder="e.g., What is the powerhouse of the cell?" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="createAnswerInput">Answer (Back of Card)</label>
+            <textarea id="createAnswerInput" rows="3" placeholder="e.g., Mitochondria — generates most of the cell's ATP energy." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="createCategoryInput">Category / Subject</label>
+              <input id="createCategoryInput" type="text" placeholder="e.g., Science, Coding, History" value="General" maxlength="24" />
+            </div>
+
+            <div class="form-group">
+              <label>Card Accent Color</label>
+              <div class="color-swatches" id="createColorSwatches" role="radiogroup" aria-label="Card color">
+                <button type="button" class="swatch swatch-indigo is-selected" data-color="indigo" aria-label="Indigo"></button>
+                <button type="button" class="swatch swatch-emerald" data-color="emerald" aria-label="Emerald"></button>
+                <button type="button" class="swatch swatch-rose" data-color="rose" aria-label="Rose"></button>
+                <button type="button" class="swatch swatch-amber" data-color="amber" aria-label="Amber"></button>
+                <button type="button" class="swatch swatch-violet" data-color="violet" aria-label="Violet"></button>
+                <button type="button" class="swatch swatch-cyan" data-color="cyan" aria-label="Cyan"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="createDistractorsInput">MCQ Wrong Options (Optional, comma-separated)</label>
+            <input id="createDistractorsInput" type="text" placeholder="e.g., Nucleus, Ribosome, Golgi Body (auto-picked if empty)" />
+          </div>
+
+          <p id="createFormError" class="form-error hidden" role="alert"></p>
+
+          <div class="studio-form-actions">
+            <button type="button" id="createClearBtn" class="btn btn-secondary">Clear</button>
+            <button type="submit" id="createSubmitBtn" class="btn btn-primary">+ Save Flashcard</button>
+          </div>
+        </form>
+
+        <!-- Live Visual Card Preview -->
+        <aside class="studio-preview">
+          <span class="preview-heading">Live Card Preview</span>
+          <div id="livePreviewCard" class="preview-card accent-indigo">
+            <div class="preview-card-top">
+              <span id="previewCategory" class="category-chip">General</span>
+              <span class="face-label">Question</span>
+            </div>
+            <p id="previewQuestion" class="preview-q">Your question will appear here...</p>
+            <div class="preview-divider"></div>
+            <span class="face-label face-label-answer">Answer</span>
+            <p id="previewAnswer" class="preview-a">Your answer will appear here...</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MANAGE CARDS VIEW ==================== -->
+    <section id="view-manage" class="view-section hidden" aria-label="Manage Flashcards">
+      <div class="view-header">
+        <div>
+          <span class="eyebrow">Card Library</span>
+          <h2>Manage Flashcards</h2>
+        </div>
+        <div class="view-header-actions">
+          <button id="resetDeckBtn" class="btn btn-soft" type="button">Reset Samples</button>
+          <button id="manageAddBtn" class="btn btn-primary" type="button">+ Add Card</button>
+        </div>
+      </div>
+
+      <div class="manage-toolbar">
+        <div class="search-wrap">
+          <input id="manageSearchInput" type="search" placeholder="Search questions, answers, or categories..." aria-label="Search flashcards" />
+        </div>
+        <div id="manageCategoryChips" class="filter-chips" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <div id="deckGrid" class="deck-grid"></div>
+    </section>
+  </main>
+
+  <!-- Edit Card Modal (Quick Edit from Study or Manage) -->
+  <div id="editModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="editModalTitle">Edit Flashcard</h2>
+        <button id="closeEditModalBtn" class="icon-btn" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="editCardForm" novalidate>
+        <div class="form-group">
+          <label for="editQuestionInput">Question (Front)</label>
+          <textarea id="editQuestionInput" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editAnswerInput">Answer (Back)</label>
+          <textarea id="editAnswerInput" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editCategoryInput">Category</label>
+            <input id="editCategoryInput" type="text" maxlength="24" />
+          </div>
+          <div class="form-group">
+            <label>Card Color</label>
+            <div class="color-swatches" id="editColorSwatches">
+              <button type="button" class="swatch swatch-indigo" data-color="indigo" aria-label="Indigo"></button>
+              <button type="button" class="swatch swatch-emerald" data-color="emerald" aria-label="Emerald"></button>
+              <button type="button" class="swatch swatch-rose" data-color="rose" aria-label="Rose"></button>
+              <button type="button" class="swatch swatch-amber" data-color="amber" aria-label="Amber"></button>
+              <button type="button" class="swatch swatch-violet" data-color="violet" aria-label="Violet"></button>
+              <button type="button" class="swatch swatch-cyan" data-color="cyan" aria-label="Cyan"></button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editDistractorsInput">MCQ Wrong Options (Optional, comma-separated)</label>
+          <input id="editDistractorsInput" type="text" placeholder="e.g., Option A, Option B, Option C" />
+        </div>
+        <p id="editFormError" class="form-error hidden" role="alert"></p>
+        <div class="modal-footer">
+          <button id="cancelEditModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="saveEditModalBtn" class="btn btn-primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+    <button id="toastUndoBtn" class="toast-undo hidden" type="button">Undo</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
