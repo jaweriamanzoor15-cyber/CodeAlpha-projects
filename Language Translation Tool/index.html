@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <!-- Google Fonts for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge">AI-Powered Tool</div>
+            <h1>AI Language <span>Translator</span></h1>
+            <p>Instant neural translation powered by MyMemory API</p>
+        </header>
+
+        <main class="translator-card">
+            <!-- Language Controls -->
+            <div class="controls">
+                <div class="select-group">
+                    <label for="source-lang">From</label>
+                    <select id="source-lang">
+                        <option value="autodetect" selected>Auto Detect</option>
+                        <option value="en-GB">English</option>
+                        <option value="ur-PK">Urdu</option>
+                        <option value="ar-SA">Arabic</option>
+                        <option value="ko-KR">Korean</option>
+                        <option value="fr-FR">French</option>
+                        <option value="de-DE">German</option>
+                        <option value="es-ES">Spanish</option>
+                        <option value="zh-CN">Chinese</option>
+                        <option value="hi-IN">Hindi</option>
+                    </select>
+                </div>
+
+                <button id="swap-btn" class="icon-btn" title="Swap Languages" type="button">
+                    <i class="fa-solid fa-right-left"></i>
+                </button>
+
+                <div class="select-group">
+                    <label for="target-lang">To</label>
+                    <select id="target-lang">
+                        <option value="en-GB">English</option>
+                        <option value="ur-PK" selected>Urdu</option>
+                        <option value="ar-SA">Arabic</option>
+                        <option value="ko-KR">Korean</option>
+                        <option value="fr-FR">French</option>
+                        <option value="de-DE">German</option>
+                        <option value="es-ES">Spanish</option>
+                        <option value="zh-CN">Chinese</option>
+                        <option value="hi-IN">Hindi</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Text Input & Output Areas -->
+            <div class="text-areas">
+                <!-- Input Box -->
+                <div class="text-box">
+                    <textarea id="input-text" placeholder="Enter text to translate..." maxlength="500"></textarea>
+                    <div class="box-footer">
+                        <span id="char-count">0 / 500</span>
+                        <div class="actions">
+                            <button id="clear-btn" class="action-btn" title="Clear Text" type="button">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <button id="speak-input-btn" class="action-btn" title="Listen" type="button">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Box -->
+                <div class="text-box output-box">
+                    <textarea id="output-text" placeholder="Translation will appear here..." readonly></textarea>
+                    <div class="box-footer">
+                        <span id="status-msg" class="status-msg"></span>
+                        <div class="actions">
+                            <button id="speak-output-btn" class="action-btn" title="Listen" type="button">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <button id="copy-btn" class="action-btn" title="Copy Translation" type="button">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Message Container -->
+            <div id="error-box" class="error-box hidden"></div>
+
+            <!-- Translate Button -->
+            <button id="translate-btn" class="translate-btn" type="button">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span id="btn-text">Translate Text</span>
+                <div id="spinner" class="spinner hidden"></div>
+            </button>
+
+            <!-- Translation History Section -->
+            <section class="history-section" aria-label="Translation History">
+                <div class="history-header">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Translations</h2>
+                    <button id="clear-history-btn" class="secondary-btn" type="button">
+                        <i class="fa-regular fa-trash-can"></i> Clear History
+                    </button>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>AI Language Translator • Fast & Accurate</p>
+        </footer>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
