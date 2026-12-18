@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Muse — Random Quote Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-aura" aria-hidden="true"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <span class="app-badge">Daily Inspiration</span>
+      <h1 class="app-title">Quote Generator</h1>
+    </header>
+
+    <section class="quote-card" aria-live="polite" aria-label="Random quote">
+      <div class="quote-card-top">
+        <div class="quote-badges">
+          <span id="quoteCategory" class="quote-category">Motivational</span>
+          <span id="customQuoteBadge" class="custom-badge hidden">Custom</span>
+        </div>
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      </div>
+
+      <div id="quoteContent" class="quote-content">
+        <blockquote id="quoteText" class="quote-text"></blockquote>
+        <figcaption class="quote-attribution">
+          <span class="author-dash" aria-hidden="true">&mdash;</span>
+          <cite id="quoteAuthor" class="quote-author"></cite>
+        </figcaption>
+      </div>
+
+      <div class="quote-actions">
+        <div class="quote-actions-left">
+          <button id="copyQuoteBtn" class="btn btn-secondary" type="button" aria-label="Copy current quote">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyBtnLabel">Copy</span>
+          </button>
+
+          <button id="openAddQuoteBtn" class="btn btn-secondary" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>Add Quote</span>
+          </button>
+
+          <button id="deleteCustomQuoteBtn" class="btn btn-danger-ghost hidden" type="button" aria-label="Delete custom quote">
+            Delete
+          </button>
+        </div>
+
+        <button id="newQuoteBtn" class="btn btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span>New Quote</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>
+        <span id="quotePoolCount">36 quotes</span> &middot;
+        Press <kbd>Space</kbd> or click <strong>New Quote</strong>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Add Custom Quote Modal -->
+  <div id="addQuoteBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addQuoteTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Personalize</span>
+          <h2 id="addQuoteTitle">Add Your Own Quote</h2>
+        </div>
+        <button id="closeAddModalBtn" class="icon-close-btn" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="addQuoteForm" novalidate>
+        <div class="form-group">
+          <label for="newQuoteTextInput">Quote Text</label>
+          <textarea id="newQuoteTextInput" rows="3" placeholder="e.g., Consistency turns small daily steps into lasting results." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newQuoteAuthorInput">Author Name</label>
+            <input id="newQuoteAuthorInput" type="text" placeholder="e.g., Your Name or Author" required />
+          </div>
+
+          <div class="form-group">
+            <label for="newQuoteCategoryInput">Category</label>
+            <select id="newQuoteCategoryInput">
+              <option value="Motivational">Motivational</option>
+              <option value="Inspirational">Inspirational</option>
+              <option value="Educational">Educational</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="addQuoteError" class="form-error hidden" role="alert"></p>
+
+        <div class="modal-footer">
+          <button id="cancelAddModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="saveQuoteBtn" class="btn btn-primary" type="submit">Save Quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
